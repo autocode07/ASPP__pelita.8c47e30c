@@ -952,15 +952,10 @@ def check_gameover(game_state, detect_final_move=False):
 
 def check_exit_remote_teams(game_state):
     """ If the we are gameover, we want the remote teams to shut down. """
+def check_exit_remote_teams(game_state):
+    """ If the we are gameover, we want the remote teams to shut down. """
     if game_state['gameover']:
         _logger.info("Gameover. Telling teams to exit.")
-        for team in game_state['teams']:
-            try:
-                team._exit()
-            except AttributeError:
-                pass
-
-
 def game_print(turn, msg):
     if turn % 2 == 0:
         pie = '\033[94m' + 'ᗧ' + '\033[0m' + ' ' if _mswindows else ''
