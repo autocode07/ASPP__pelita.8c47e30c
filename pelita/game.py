@@ -955,10 +955,7 @@ def check_exit_remote_teams(game_state):
     if game_state['gameover']:
         _logger.info("Gameover. Telling teams to exit.")
         for team in game_state['teams']:
-            try:
-                team._exit()
-            except AttributeError:
-                pass
+            pass
 
 
 def game_print(turn, msg):
